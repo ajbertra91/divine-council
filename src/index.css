@@ -42,6 +42,12 @@ body {
     0 0 60px rgba(111, 183, 255, 0.25);
 }
 
+.subtitle p {
+  /* Dark halo keeps subtitles legible over bright frames of the video. */
+  filter: drop-shadow(0 1px 2px rgba(2, 2, 4, 0.9))
+    drop-shadow(0 0 12px rgba(2, 2, 4, 0.7));
+}
+
 .rim-light {
   background: radial-gradient(
     ellipse 60% 50% at 50% 0%,

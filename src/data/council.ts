@@ -16,10 +16,23 @@ export type ManuscriptWitness = {
   note: string
 }
 
+/** A subtitle line, timed in seconds against the scroll-scrubbed video. */
+export type VideoCue = {
+  start: number
+  end: number
+  hebrew: string
+  translation: string
+  citation?: string
+}
+
 export type SectionImage = {
   src: string
   alt: string
   position?: string
+  /** Scroll-scrubbed video that replaces the still image. Encode with -g 1. */
+  video?: string
+  /** Subtitles timed to the speaker's lips in the video. */
+  cues?: VideoCue[]
 }
 
 export type Section = {
@@ -41,9 +54,27 @@ export const sections: Section[] = [
     kicker: 'Genesis 3:22',
     title: 'Like One of Us',
     image: {
-      src: '/angel-close-up.png',
-      alt: 'Close-up of a weathered divine face, half in shadow, echoing the plural voice of Genesis 3:22.',
-      position: '50% 25%',
+      src: '/angel-close-up-poster.jpg',
+      video: '/angel-close-up.mp4',
+      alt: 'A divine being in the council turns from profile to face the viewer, the hooded assembly behind him, echoing the plural voice of Genesis 3:22.',
+      position: '60% 35%',
+      // Timed to the lip movement: frames 0–46 and 56–88 at 24 fps.
+      cues: [
+        {
+          start: 0.05,
+          end: 1.95,
+          hebrew: 'נַֽעֲשֶׂ֥ה אָדָ֛ם',
+          translation: 'Let us make man',
+          citation: 'Genesis 1:26',
+        },
+        {
+          start: 2.3,
+          end: 3.75,
+          hebrew: 'בְּצַלְמֵ֖נוּ',
+          translation: 'in our image',
+          citation: 'Genesis 1:26',
+        },
+      ],
     },
     paragraphs: [
       'After the man and woman eat from the tree of knowledge, Yahweh speaks — and the verb takes a plural address, the same construction as "let us make man" in Genesis 1:26.',
