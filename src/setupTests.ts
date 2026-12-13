@@ -12,3 +12,11 @@ Object.defineProperty(window, 'IntersectionObserver', {
   configurable: true,
   value: IntersectionObserverStub,
 })
+
+// jsdom does not implement media playback. Browsers return a promise from
+// play(), and ScrollVideo chains on it.
+Object.defineProperties(HTMLMediaElement.prototype, {
+  play: { configurable: true, value: () => Promise.resolve() },
+  pause: { configurable: true, value: () => {} },
+  load: { configurable: true, value: () => {} },
+})

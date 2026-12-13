@@ -195,9 +195,10 @@ export const sections: Section[] = [
     kicker: '1 Enoch 6-16 · Book of Watchers',
     title: 'The Oath on Hermon',
     image: {
-      src: '/descending-on-mount-hermon.png',
-      alt: 'Close, severe portrait of a Watcher’s face, bound by the oath sworn on Mount Hermon before the descent.',
-      position: '50% 37%',
+      src: '/descending-on-mount-hermon-painted-poster.jpg',
+      video: '/descending-on-mount-hermon-painted.mp4',
+      alt: 'Close, severe portrait of a Watcher’s face, bound by the oath sworn on Mount Hermon; the view pulls back to reveal the host of Watchers descending the mountain behind him under a storm-lit sky.',
+      position: '50% 40%',
     },
     paragraphs: [
       'Two hundred Watchers descend to Mount Hermon. Their leader, Semjaza, fears carrying the guilt alone, so he binds the rest to him with an oath before they act.',
