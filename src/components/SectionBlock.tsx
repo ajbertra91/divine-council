@@ -2,6 +2,10 @@ import type { Section } from '../data/council'
 import { Reveal } from './Reveal'
 import { ManuscriptCompare } from './ManuscriptCompare'
 import { toRoman } from './roman'
+import { ScrollVideo } from './ScrollVideo'
+
+const asset = (path: string) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`
 
 // These two source images are already dark/low-contrast. Standard banner
 // darkening (filter + vignette) crushes them to near-black. Lighter treatment
@@ -10,6 +14,9 @@ const DARK_SOURCE_SECTIONS = new Set(['genesis-3', 'watchers'])
 
 export function SectionBlock({ section }: { section: Section }) {
   const isDarkSource = DARK_SOURCE_SECTIONS.has(section.id)
+  const vignette = isDarkSource
+    ? 'radial-gradient(ellipse 70% 60% at 50% 50%, rgba(2,2,4,0) 0%, rgba(2,2,4,0.55) 100%)'
+    : 'radial-gradient(ellipse 70% 60% at 50% 50%, rgba(2,2,4,0) 0%, rgba(2,2,4,0.85) 100%)'
   return (
     <section
       id={section.id}
@@ -21,10 +28,21 @@ export function SectionBlock({ section }: { section: Section }) {
         className="pointer-events-none absolute -top-10 left-1/2 -z-10 h-64 w-64 -translate-x-1/2 rounded-full bg-council/10 blur-3xl"
       />
 
-      {section.image && (
+      {section.image?.video && (
+        <ScrollVideo
+          src={asset(section.image.video)}
+          poster={asset(section.image.src)}
+          label={section.image.alt}
+          position={section.image.position}
+          overlay={vignette}
+          cues={section.image.cues}
+        />
+      )}
+
+      {section.image && !section.image.video && (
         <Reveal className="relative left-1/2 -mb-8 h-[42vh] w-screen -translate-x-1/2 sm:h-[56vh]">
           <img
-            src={`${import.meta.env.BASE_URL}${section.image.src.replace(/^\//, '')}`}
+            src={asset(section.image.src)}
             alt={section.image.alt}
             style={{ objectPosition: section.image.position ?? '50% 50%' }}
             className={
@@ -41,9 +59,7 @@ export function SectionBlock({ section }: { section: Section }) {
             aria-hidden
             className="absolute inset-0"
             style={{
-              background: isDarkSource
-                ? 'radial-gradient(ellipse 70% 60% at 50% 50%, rgba(2,2,4,0) 0%, rgba(2,2,4,0.55) 100%)'
-                : 'radial-gradient(ellipse 70% 60% at 50% 50%, rgba(2,2,4,0) 0%, rgba(2,2,4,0.85) 100%)',
+              background: vignette,
             }}
           />
         </Reveal>
