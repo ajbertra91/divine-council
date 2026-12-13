@@ -53,6 +53,38 @@ export function ScrollVideo({
     let objectUrl: string | null = null
     let cancelled = false
 
+    // React sets `muted` only as a property; iOS autoplay rules also look for
+    // the attribute.
+    video.muted = true
+    video.setAttribute('muted', '')
+
+    // iOS ignores preload="auto": it loads metadata only, and frame data never
+    // arrives (so seeks hang) until play() is called. Play muted for an
+    // instant, then pause, to make it decode. If iOS refuses (Low Power Mode
+    // blocks even muted autoplay), try again on the user's first touch.
+    let primed = false
+    const prime = () => {
+      if (primed || cancelled) return
+      video
+        .play()
+        .then(() => {
+          primed = true
+          video.pause()
+          removeGestureListeners()
+        })
+        .catch(() => {})
+    }
+    const gestures = ['touchend', 'click', 'keydown'] as const
+    const removeGestureListeners = () =>
+      gestures.forEach((g) => window.removeEventListener(g, prime))
+    gestures.forEach((g) => window.addEventListener(g, prime, { passive: true }))
+
+    const setSource = (url: string) => {
+      video.src = url
+      video.load()
+      prime()
+    }
+
     fetch(src)
       .then((res) => {
         if (!res.ok) throw new Error(`${res.status}`)
@@ -61,24 +93,15 @@ export function ScrollVideo({
       .then((blob) => {
         if (cancelled) return
         objectUrl = URL.createObjectURL(blob)
-        video.src = objectUrl
+        setSource(objectUrl)
       })
       .catch(() => {
-        if (!cancelled) video.src = src
+        if (!cancelled) setSource(src)
       })
-
-    // iOS Safari will not paint seeked frames until the video has played once.
-    const prime = () => {
-      video
-        .play()
-        .then(() => video.pause())
-        .catch(() => {})
-    }
-    video.addEventListener('loadeddata', prime, { once: true })
 
     return () => {
       cancelled = true
-      video.removeEventListener('loadeddata', prime)
+      removeGestureListeners()
       if (objectUrl) URL.revokeObjectURL(objectUrl)
     }
   }, [src, reduced])
