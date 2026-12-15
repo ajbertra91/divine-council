@@ -96,9 +96,11 @@ export const sections: Section[] = [
     kicker: 'Genesis 6:1-4',
     title: 'Sons of God, Daughters of Men',
     image: {
-      src: '/genesis-6.png',
-      alt: 'Dark, ancient rendering of divine beings descending toward the daughters of men, evoking the bene ha’elohim of Genesis 6.',
-      position: '50% 20%',
+      src: '/genesis-6-sons-of-god-poster.jpg',
+      video: '/genesis-6-sons-of-god.mp4',
+      alt: 'A woman in an ivory gown stands alone by a lamp-lit column while robed men watch from the dark; one of the bene ha’elohim steps out of the crowd, bends his head over her and takes her arm, and she turns to look up at him.',
+      // Keeps the couple in frame when a portrait screen crops the 16:9 video.
+      position: '30% 30%',
     },
     paragraphs: [
       'The flood narrative opens with four elliptical verses: divine beings — bene ha’elohim — take human wives. The offspring are the Nephilim, the gibborim, "men of renown."',
